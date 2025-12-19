@@ -1,0 +1,916 @@
+/* ==========================================================
+   GLOBAL
+========================================================== */
+
+* {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    color: #333;
+    background-color: #f9f9f9;
+    scroll-behavior: smooth;
+    animation: fadeIn 0.8s ease-in;
+}
+
+
+/* ==========================================================
+   NAVBAR
+========================================================== */
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: #6b6b6b;
+    z-index: 9999;
+}
+
+
+nav.scrolled {
+    background: rgba(0,0,0,0.9);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+}
+
+nav .layar-dalam {
+    width: 90%;
+    max-width: 1000px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-text a {
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.logo-text a span {
+    color: #ffd700;
+}
+
+nav .menu ul {
+    display: flex;
+    list-style: none;
+}
+
+nav .menu ul li a {
+    color: white;
+    padding: 0 10px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: 0.3s;
+    letter-spacing: 0.5px;
+}
+
+nav .menu ul li a:hover,
+nav .menu ul li a.active {
+    color: #ffd700;
+    text-decoration: underline;
+}
+
+/* burger menu */
+.menu-toggle {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    width: 30px;
+    height: 30px;
+}
+
+.menu-toggle span {
+    background: white;
+    width: 100%;
+    height: 3px;
+    margin: 3px 0;
+}
+
+
+
+/* ==========================================================
+   HOME HEADER
+========================================================== */
+
+header.home-header {
+    background-image: url("asset/bg-ranu.jpg");
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+header .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+}
+
+header .intro {
+    position: relative;
+    z-index: 1;
+    color: white;
+}
+
+header h1 {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 10px 25px;
+    background: #ffd700;
+    color: black;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+
+
+/* ==========================================================
+   ABOUT PAGE
+========================================================== */
+
+.about-page {
+    max-width: 900px;
+    margin: 120px auto 60px;
+    padding: 20px;
+    line-height: 1.8;
+}
+
+.about-page h1 {
+    font-size: 34px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.about-page h2 {
+    margin-top: 35px;
+    margin-bottom: 10px;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.about-page p {
+    margin-bottom: 16px;
+    font-size: 16px;
+}
+
+.fasilitas-grid {
+    margin-top: 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.fasilitas-item {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.fasilitas-item:hover {
+    transform: translateY(-4px);
+}
+
+
+
+/* ==========================================================
+   GALLERY PAGE
+========================================================== */
+
+.gallery-page {
+    max-width: 1200px;
+    margin: 120px auto 60px;
+    padding: 20px;
+    text-align: center;
+}
+
+.gallery-page h1 {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.gallery-page .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.gallery-page .gallery-grid img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.gallery-page .gallery-grid img:hover {
+    transform: scale(1.05);
+}   
+
+/* =====================================================
+   CONTACT PAGE (FIXED & ISOLATED)
+   TIDAK MENGGANGGU HALAMAN LAIN
+   ===================================================== */
+
+.contact-section {
+    min-height: calc(100vh - 80px);
+    padding-top: 120px; /* INI KUNCI */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f8f8f8;
+}
+
+.contact-container {
+    width: 100%;
+    max-width: 520px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* ===== JUDUL ===== */
+.contact-container h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+    color: #222;
+}
+
+/* ===== DESKRIPSI ===== */
+.contact-desc {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 32px;
+    line-height: 1.7;
+}
+
+/* ===== FORM ===== */
+.contact-form {
+    width: 100%;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    font-family: inherit;
+
+    outline: none;
+    box-sizing: border-box;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #ffd700;
+}
+
+/* textarea fix */
+.contact-form textarea {
+    resize: none;
+    min-height: 130px;
+}
+
+/* ===== BUTTON ===== */
+.contact-form button {
+    width: 100%;
+    padding: 14px;
+
+    background: #ffd700;
+    color: #000;
+    border: none;
+    border-radius: 30px;
+
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: background 0.3s ease;
+}
+
+.contact-form button:hover {
+    background: #e6c200;
+}
+
+/* ===== FOOTER SAFE SPACE ===== */
+.contact-section + footer {
+    margin-top: 0;
+}
+
+
+/* ==========================================================
+   MAPS PAGE
+========================================================== */
+
+.map-container {
+    max-width: 900px;
+    margin: 120px auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+
+
+
+/* ==========================================================
+   TOUR GUIDE PAGE
+========================================================== */
+
+.guide-page {
+    max-width: 1000px;
+    margin: 130px auto 60px;
+    padding: 20px;
+    text-align: center;
+}
+
+.guide-page h1 {
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.guide-item {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.guide-item img {
+    width: 100%;
+    height: 180px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.guide-item:hover {
+    transform: translateY(-5px);
+}
+
+/* ==========================================================
+   PENGINAPAN PAGE
+========================================================== */
+
+.penginapan-grid {
+    max-width: 1100px;
+    margin: 120px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.hotel-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.hotel-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.hotel-card h3 {
+    margin-top: 10px;
+}
+
+
+
+/* ==========================================================
+   FOOTER
+========================================================== */
+
+footer {
+    background: #222;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    margin-top: 60px;
+}
+
+
+
+/* ==========================================================
+   ANIMATION
+========================================================== */
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media (max-width: 768px) {
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    nav .menu ul {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: rgba(0,0,0,0.95);
+        width: 100%;
+        flex-direction: column;
+        padding: 10px 0;
+        display: none;
+    }
+
+    nav .menu ul.show {
+        display: flex;
+    }
+
+    nav .menu ul li {
+        padding: 10px 0;
+    }
+
+    header h1 {
+        font-size: 38px;
+    }
+}
+
+/* ===== MODAL FASILITAS ===== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal-content img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.close {
+    float: right;
+    font-size: 28px;
+    cursor: pointer;
+    color: #333;
+    font-weight: bold;
+}
+
+.close:hover {
+    color: red;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+footer {
+    margin-top: auto;
+}
+
+/* ==== GLOBAL FIX ==== */
+body {
+    display: block !important;
+}
+
+section {
+    display: block;
+}
+
+/* ================= CONTACT FINAL FIX ================= */
+
+/* matikan flex/global aneh */
+body {
+    display: block !important;
+}
+
+/* pastikan section normal */
+section {
+    display: block;
+}
+
+/* offset navbar fixed */
+.contact-section {
+    min-height: 100vh;
+    padding: 140px 20px 80px; /* turun dari navbar */
+    background: #f8f8f8;
+}
+
+/* container form */
+.contact-container {
+    max-width: 520px;
+    margin: 0 auto; /* CENTER PALING AMAN */
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* teks */
+.contact-container h2 {
+    margin-bottom: 10px;
+}
+
+.contact-desc {
+    margin-bottom: 30px;
+    color: #555;
+}
+
+/* form */
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-family: inherit;
+}
+
+.contact-form textarea {
+    resize: none;
+}
+
+/* tombol */
+.contact-form button {
+    width: 100%;
+    padding: 14px;
+    background: #ffd700;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ===== FORCE FIX NAV DI CONTACT PAGE ===== */
+
+.contact-section {
+    position: relative;
+    z-index: 1;
+}
+
+/* sembunyikan list nav yang bocor */
+.contact-section ul {
+    display: none !important;
+}
+
+/* paksa body normal */
+body {
+    overflow-x: hidden;
+}
+
+/* pastikan header/nav tidak nutup konten */
+header,
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999;
+}
+
+/* dorong konten ke bawah navbar */
+.contact-section {
+    margin-top: 120px;
+}
+
+/* ===== EMERGENCY FIX CONTACT PAGE ===== */
+
+body.contact-page ul {
+    display: none !important;
+}
+
+/* =========================
+   FIX NAVBAR (MENU ILANG)
+   ========================= */
+
+nav {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    z-index: 9999;
+}
+
+/* pastiin menu tampil */
+nav ul,
+nav .menu,
+nav .menu-list {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* =========================
+   FIX CONTACT PAGE
+   ========================= */
+
+.contact-section {
+    position: relative !important;
+    min-height: calc(100vh - 80px);
+    padding-top: 120px !important; /* JARAK DARI NAVBAR */
+    padding-bottom: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f8f8f8;
+    z-index: 1;
+}
+
+.contact-container {
+    position: relative !important;
+    max-width: 520px;
+    width: 100%;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* =========================
+   CEGAH SECTION NUTUP NAVBAR
+   ========================= */
+
+main,
+section {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================
+   FIX LINK MENU CONTACT
+   ========================= */
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+}
+
+nav a:hover,
+nav a.active {
+    color: #ffd700;
+}
+
+/* ===== FIX NAVBAR HOME KE TENGAH ===== */
+
+nav {
+    display: flex;
+    justify-content: space-between !important;
+    align-items: center;
+    padding: 0 60px;
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav ul li {
+    margin: 0;
+}
+
+nav ul li a {
+    display: inline-block;
+    font-weight: 600;
+}
+
+/* ===== TOUR GUIDE ===== */
+
+.guide-section {
+    max-width: 1000px;
+    margin: 120px auto 60px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.guide-section h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.guide-desc {
+    max-width: 700px;
+    margin: 0 auto 35px;
+    font-size: 16px;
+    color: #555;
+    line-height: 1.7;
+}
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.guide-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+
+.guide-card:hover {
+    transform: translateY(-6px);
+}
+
+.guide-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.guide-card h3 {
+    margin-top: 15px;
+    font-size: 20px;
+}
+
+.rating {
+    margin: 8px 0;
+    font-size: 18px;
+    color: #f4c430;
+}
+
+.rating span {
+    font-size: 14px;
+    color: #666;
+}
+
+.guide-card p {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+/* BUTTON */
+.guide-action {
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.btn-book {
+    padding: 10px 20px;
+    background: #ffd700;
+    color: #000;
+    border-radius: 25px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-book:hover {
+    background: #e6c200;
+}
+
+.btn-wa {
+    padding: 10px 20px;
+    background: #25D366;
+    color: white;
+    border-radius: 25px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-wa:hover {
+    background: #1ebc5a;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .guide-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== HOME VIDEO BACKGROUND ===== */
+
+.home-header {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: 1;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+    z-index: 2;
+}
+
+.home-content {
+    position: relative;
+    z-index: 3;
+    color: #fff;
+    max-width: 850px;
+    margin: auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.home-content h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+}
+
+.tagline {
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.desc {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}

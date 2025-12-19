@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranu Kumbolo | About</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="layar-dalam">
+            <div class="logo-text">
+                <a href="index.html">Ranu <span>Kumbolo</span></a>
+            </div>
+
+            <div class="menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a class="active" href="about.html">About</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="maps.html">Maps</a></li>
+                    <li><a href="guide.html">Tour Guide</a></li>
+                    <li><a href="penginapan.html">Penginapan</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="about-page">
+
+        <h1>Tentang Ranu Kumbolo</h1>
+        <p>Ranu Kumbolo adalah sebuah danau indah di jalur pendakian Gunung Semeru yang menjadi tempat peristirahatan favorit para pendaki. Keindahan alamnya membuat tempat ini menjadi tujuan wisata alam populer.</p>
+
+        <h2>Keindahan dan Daya Tarik</h2>
+        <p>Ranu Kumbolo memiliki air yang jernih, udara sejuk, dan pemandangan sunrise yang sangat menakjubkan. Banyak pendaki menganggap momen matahari terbit di sini sebagai salah satu yang terbaik di Indonesia.</p>
+
+        <h2>Fasilitas yang Tersedia</h2>
+
+        <div class="fasilitas-grid">
+
+            <div class="fasilitas-item" onclick="openFasilitas('f1')">
+                <h3>Area Camping</h3>
+                <p>Area mendirikan tenda yang luas.</p>
+            </div>
+
+            <div class="fasilitas-item" onclick="openFasilitas('f2')">
+                <h3>Sumber Mata Air</h3>
+                <p>Sumber air bersih dari alam.</p>
+            </div>
+
+            <div class="fasilitas-item" onclick="openFasilitas('f3')">
+                <h3>Pos Pendakian</h3>
+                <p>Tempat registrasi pendaki.</p>
+            </div>
+
+            <div class="fasilitas-item" onclick="openFasilitas('f4')">
+                <h3>Spot Foto</h3>
+                <p>Pilihan lokasi foto terbaik.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div id="fasilitasModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeFasilitas()">&times;</span>
+            <img id="modal-img" src="" alt="">
+            <h3 id="modal-title"></h3>
+            <p id="modal-desc"></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Ranu Kumbolo | Website Informasi oleh Dwi Anisa</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
